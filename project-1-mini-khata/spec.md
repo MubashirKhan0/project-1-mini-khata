@@ -47,7 +47,10 @@ Required information:
 
 - Customer phone number
 - Udhaar amount
-- Transaction date
+
+Optional information:
+
+- Transaction date (stored with the transaction when provided; not required by the client brief)
 
 Requirements:
 
@@ -64,7 +67,10 @@ Required information:
 
 - Customer phone number
 - Payment amount
-- Transaction date
+
+Optional information:
+
+- Transaction date (stored with the transaction when provided; not required by the client brief)
 
 Requirements:
 
