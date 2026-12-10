@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mini Khata</title>
+  <style>
+    body { font: 16px Arial, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 14px; }
+    h1 { margin-bottom: 8px; }
+    section { margin: 16px 0; padding: 12px; border: 1px solid #ddd; border-radius: 6px; background: #fafafa; }
+    section h2 { margin-top: 0; font-size: 1.1em; }
+    label { display: block; margin: 8px 0 4px; font-weight: bold; }
+    input, select { width: 100%; padding: 8px; font: inherit; box-sizing: border-box; }
+    button { padding: 10px 16px; font: inherit; cursor: pointer; background: #0066cc; color: white; border: none; border-radius: 4px; margin-top: 8px; }
+    button:hover { background: #0055aa; }
+    .customer-row { display: flex; justify-content: space-between; padding: 8px; border-bottom: 1px solid #eee; }
+    .customer-row:last-child { border-bottom: none; }
+    .customer-name { font-weight: bold; }
+    .customer-balance { color: #cc0000; }
+    .customer-balance.positive { color: #008800; }
+    .messages { margin: 12px 0; min-height: 20px; }
+    .msg { padding: 8px 12px; border-radius: 4px; margin: 4px 0; }
+    .msg.success { background: #dff3e6; color: #006600; }
+    .msg.error { background: #fbe0dc; color: #cc0000; }
+    .form-row { display: flex; gap: 12px; }
+    .form-row > div { flex: 1; }
+  </style>
+</head>
+<body>
+  <h1>Mini Khata</h1>
+
+  <!-- Messages area -->
+  <div id="messages" class="messages"></div>
+
+  <!-- Add Customer Form -->
+  <section id="customer-form">
+    <h2>Add Customer</h2>
+    <div class="form-row">
+      <div>
+        <label for="cust-name">Name</label>
+        <input type="text" id="cust-name" placeholder="Customer name">
+      </div>
+      <div>
+        <label for="cust-phone">Phone</label>
+        <input type="text" id="cust-phone" placeholder="0300-1234567">
+      </div>
+      <div>
+        <label for="cust-limit">Udhaar Limit (Rs)</label>
+        <input type="number" id="cust-limit" min="1" step="1" placeholder="5000">
+      </div>
+    </div>
+    <button id="btn-add-customer">Add Customer</button>
+  </section>
+
+  <!-- Add Udhaar Form -->
+  <section id="udhaar-form">
+    <h2>Add Udhaar</h2>
+    <div class="form-row">
+      <div>
+        <label for="udhaar-phone">Customer Phone</label>
+        <input type="text" id="udhaar-phone" placeholder="0300-1234567">
+      </div>
+      <div>
+        <label for="udhaar-amount">Amount (Rs)</label>
+        <input type="number" id="udhaar-amount" min="1" step="1" placeholder="1500">
+      </div>
+      <div>
+        <label for="udhaar-date">Date</label>
+        <input type="date" id="udhaar-date">
+      </div>
+    </div>
+    <button id="btn-add-udhaar">Add Udhaar</button>
+  </section>
+
+  <!-- Add Payment Form -->
+  <section id="payment-form">
+    <h2>Receive Payment</h2>
+    <div class="form-row">
+      <div>
+        <label for="payment-phone">Customer Phone</label>
+        <input type="text" id="payment-phone" placeholder="0300-1234567">
+      </div>
+      <div>
+        <label for="payment-amount">Amount (Rs)</label>
+        <input type="number" id="payment-amount" min="1" step="1" placeholder="500">
+      </div>
+      <div>
+        <label for="payment-date">Date</label>
+        <input type="date" id="payment-date">
+      </div>
+    </div>
+    <button id="btn-add-payment">Record Payment</button>
+  </section>
+
+  <!-- Customer List / Balance Display -->
+  <section id="customer-list">
+    <h2>Customers &amp; Balances</h2>
+    <div id="customers-container"></div>
+  </section>
+
+  <!-- Load scripts -->
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
