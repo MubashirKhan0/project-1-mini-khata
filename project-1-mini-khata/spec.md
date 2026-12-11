@@ -21,6 +21,7 @@ The application must allow a shopkeeper to:
 3. Record received payments.
 4. View every customer's current balance.
 5. Keep customer and transaction data saved after refreshing the page.
+6. Search for a customer by name or phone number.
 
 ## 3. Functional Requirements
 
@@ -94,6 +95,31 @@ The application must preserve customer and transaction data after the page is re
 
 Browser localStorage will be used for data persistence.
 
+### FR-06: Search Customer
+
+**Objective:** Allow the shopkeeper to quickly find a customer using their name or phone number.
+
+#### Requirements
+
+- Add a search bar to the customer list section.
+- Allow searching by customer name.
+- Allow searching by phone number.
+- Show matching customer records based on the search query.
+- Search should be case-insensitive for customer names.
+- Allow partial name and phone number matching.
+- Display a clear message if no matching customer is found.
+- When the search field is cleared, display all customers again.
+- Searching must not modify customer records, transactions, balances, or saved data.
+
+#### Acceptance Criteria
+
+- Searching with a customer's full name displays that customer.
+- Searching with part of a customer's name displays matching customers.
+- Searching with a phone number displays the matching customer.
+- Searching with an unmatched query displays a "No customer found" message.
+- Clearing the search field displays the complete customer list again.
+- Search does not change customer balances or saved data.
+
 ## 4. Business Rules
 
 These rules are mandatory and must be followed by the application.
@@ -107,6 +133,7 @@ These rules are mandatory and must be followed by the application.
 | R5 | A payment cannot exceed the customer's current balance. |
 | R6 | If an action is refused, no data must change and the application must show a clear error message. |
 | R7 | Data must remain available after refreshing the page. |
+| R8 | Customer search must work by customer name or phone number. Searching must not change customer records, transactions, balances, or saved data. |
 
 ## 5. Error Handling
 
@@ -146,7 +173,7 @@ The project must follow these technical rules:
 
 **logic.js**
 - Contains business rules only.
-- Handles customer creation, udhaar, payments, and balance calculations.
+- Handles customer creation, udhaar, payments, balance calculations, and read-only customer search.
 - Must not access the DOM.
 - Must not access localStorage.
 
@@ -182,6 +209,14 @@ Returns the current balance of the specified customer as a number.
 
 Returns the application data that can be saved in localStorage.
 
+### searchCustomers(query)
+
+Returns the customers whose name or phone number contains the query.
+
+- Matching is case-insensitive and supports partial text.
+- An empty query returns all customers.
+- Must not modify customer records, transactions, balances, or saved data.
+
 ### Action Response Format
 
 The three add functions must return one of these formats:
@@ -209,6 +244,7 @@ The application will be considered compliant with the given requirements when:
 - Different customers have separate balances.
 - Rejected actions do not change existing data.
 - Data remains available after refreshing the page.
+- Customers can be found by name or phone number without changing any data.
 
 ## 9. Testing Requirements
 
@@ -223,7 +259,11 @@ The following existing tests must remain unchanged:
 - T7: Payment greater than the balance is rejected.
 - T8: Different customers have separate balances.
 
-Do not modify the provided test-tool.js, tests.html, or the given T1–T8 tests in tests.js.
+T9 is a new test added after the client change:
+
+- T9: Search does not change customer data, transactions, balances, or saved data.
+
+Do not modify the provided test-tool.js, tests.html, or the given T1–T8 tests in tests.js. T9 may be added at the bottom of tests.js.
 
 ## 10. Out of Scope
 

@@ -291,6 +291,60 @@ Acceptance Criteria:
 
 ---
 
+## Phase 5: Customer Search (FR-06)
+
+### Task 19 — Add Customer Search Bar
+
+**Objective:** Provide a search bar above the customer list.
+
+Work:
+- Add a search input above the customer list section.
+- Add a place to display the "No customer found" message.
+- Allow the search field to be cleared by the user.
+
+Acceptance Criteria:
+- The search bar is visible above the customer list.
+- The search field can be typed in and cleared.
+- Existing page behaviour is unchanged.
+
+### Task 20 — Implement Customer Search Filtering
+
+**Objective:** Filter the customer list as the shopkeeper types.
+
+Work:
+- Add a read-only searchCustomers(query) function to logic.js.
+- Listen for input changes in the search field.
+- Filter customers by name or phone number from the existing data.
+- Support partial matching and case-insensitive name matching.
+- Display "No customer found" when nothing matches.
+- Display all customers again when the search field is cleared.
+
+Acceptance Criteria:
+- Full-name, partial-name, and phone searches show matching customers.
+- Name search is case-insensitive.
+- Unmatched searches show "No customer found".
+- Clearing the search shows all customers.
+- Searching does not change customer records, balances, or localStorage data.
+
+### Task 21 — Verify Customer Search
+
+**Objective:** Confirm search works and never changes data.
+
+Work:
+- Run the provided T1–T8 tests.
+- Add T9 (R8) at the bottom of tests.js.
+- Test full-name, partial-name, phone-number, and case-insensitive search.
+- Test the no-match message and clearing the field.
+- Verify that balances and saved data are unchanged after searching.
+
+Acceptance Criteria:
+- All provided tests still pass.
+- T9 passes.
+- All search acceptance criteria are met.
+- No data is modified by searching.
+
+---
+
 ## Development Rules
 
 1. Complete only one task at a time.
@@ -303,7 +357,8 @@ Acceptance Criteria:
 8. Make small and focused code changes.
 9. Run relevant tests after implementation tasks.
 10. Explain the completed task and wait for approval.
+11. Implement customer search exactly according to the approved requirements. Search must work by name or phone number and must not modify customer data, transactions, balances, or saved data.
 
 ## Project Completion
 
-The project is complete when all 18 tasks are completed, all required business rules work correctly, the provided tests pass, and application data persists after refreshing the browser.
+The project is complete when all 21 tasks are completed, all required business rules work correctly, the provided tests pass, customer search works without changing any data, and application data persists after refreshing the browser.

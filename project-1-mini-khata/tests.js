@@ -28,4 +28,17 @@ test("T8 (R3) Two customers have separate balances", () => {
 });
 
 // MY TESTS (write these after the client change)
-// test("T9 (R8) ...", () => { ... });
+test("T9 (R8) Search finds customers by name or phone without changing data", () => {
+  const k = shop();
+  accepted(k.addCustomer({ name: "Sara", phone: "0300-2", limit: 3000 }));
+  k.addUdhaar("0300-1", 700, "2026-12-01");
+  const before = JSON.stringify(k.getData());
+  equal(k.searchCustomers("ahmed").length, 1, "Name search");
+  equal(k.searchCustomers("AHM").length, 1, "Case-insensitive search");
+  equal(k.searchCustomers("0300-2")[0].phone, "0300-2", "Phone search");
+  equal(k.searchCustomers("0300").length, 2, "Partial phone search");
+  equal(k.searchCustomers("zzz").length, 0, "No match");
+  equal(k.searchCustomers("").length, 2, "Empty query shows all");
+  equal(k.getBalance("0300-1"), 700, "Balance unchanged");
+  equal(JSON.stringify(k.getData()), before, "Data unchanged");
+});

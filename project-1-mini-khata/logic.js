@@ -97,12 +97,25 @@ function createKhata(savedData) {
     return JSON.parse(JSON.stringify(data));
   }
 
+  // Search customers by name or phone number (read-only).
+  function searchCustomers(query) {
+    const q = String(query == null ? "" : query).trim().toLowerCase();
+    const matches = data.customers.filter(function (customer) {
+      if (!q) return true;
+      return String(customer.name).toLowerCase().indexOf(q) !== -1 ||
+             String(customer.phone).toLowerCase().indexOf(q) !== -1;
+    });
+    // Return copies so callers cannot change the stored records.
+    return JSON.parse(JSON.stringify(matches));
+  }
+
   // Return the public API
   return {
     addCustomer,
     addUdhaar,
     addPayment,
     getBalance,
-    getData
+    getData,
+    searchCustomers
   };
 }

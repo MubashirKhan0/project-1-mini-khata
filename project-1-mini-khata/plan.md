@@ -27,6 +27,9 @@ Responsibilities:
 - Provide forms for recording udhaar.
 - Provide forms for receiving payments.
 - Display customer balances.
+- Provide a search bar above the customer list.
+- Provide a clear search option, or let the user clear the input.
+- Provide a message area for when no customer matches the search.
 - Load the ui.js and logic.js scripts.
 
 ### B. User Interaction — ui.js
@@ -40,6 +43,14 @@ Responsibilities:
 - Refresh the customer information displayed on the page.
 - Save application data to localStorage.
 - Load previously saved data when the page opens.
+- Listen for input changes in the search field.
+- Read the entered search query.
+- Filter customers by name or phone number using searchCustomers() from logic.js.
+- Support partial name and phone number matching.
+- Make name searching case-insensitive.
+- Display matching customers in the customer list.
+- Display "No customer found" when there are no matches.
+- Display all customers again when the search field is cleared.
 
 ### C. Business Logic — logic.js
 
@@ -51,11 +62,19 @@ Responsibilities:
 - Record udhaar transactions.
 - Record payment transactions.
 - Calculate customer balances.
-- Enforce all business rules R1–R6.
+- Enforce all business rules R1–R8.
 - Return clear success or error responses.
 - Provide application data through getData().
+- Implement searchCustomers() as a read-only search used by the user interface.
 
 The business logic must remain independent of the user interface and localStorage.
+
+Customer search (FR-06) will be provided by a read-only function in the business logic and used by the user interface:
+
+- Provide searchCustomers(query), matching by name or phone number, case-insensitive, with partial matching.
+- Searching must not modify customer records.
+- Searching must not modify transaction records or balances.
+- Search queries must not be saved in localStorage.
 
 ## 3. Data Structure
 
@@ -125,6 +144,7 @@ Tasks:
 - Implement addPayment().
 - Implement getBalance().
 - Implement getData().
+- Implement searchCustomers().
 - Apply all relevant business rules.
 - Ensure rejected actions do not modify application data.
 
@@ -145,6 +165,7 @@ Tasks:
 - Add a customer list section.
 - Add a balance display.
 - Add areas for success and error messages.
+- Add a customer search bar above the customer list.
 - Apply basic responsive styling.
 
 Expected result:
@@ -164,6 +185,7 @@ Tasks:
 - Display success and error messages.
 - Connect localStorage loading and saving.
 - Refresh the displayed information after successful actions.
+- Connect the search input to the customer list and implement real-time filtering.
 
 Expected result:
 
@@ -180,6 +202,9 @@ Tasks:
 - Test udhaar and payment workflows.
 - Test page refresh and data persistence.
 - Verify that rejected actions do not change existing data.
+- Test full-name search, partial-name search, phone-number search, and case-insensitive search.
+- Test the no-match message and clearing the search field.
+- Verify that searching does not modify customer records, balances, or localStorage data.
 
 Expected result:
 
@@ -201,8 +226,14 @@ Testing will cover:
 - Payment limit enforcement.
 - Separate customer balances.
 - No changes after rejected transactions.
+- Customer search by full name, partial name, and phone number.
+- Case-insensitive name search.
+- No-match message and clearing the search field.
+- No data changes caused by searching.
 
 Additional manual browser testing will verify the user interface and localStorage persistence.
+
+A new test T9 (R8) will be added at the bottom of tests.js to verify that searching does not change customer data, transactions, balances, or saved data.
 
 ## 7. File Responsibilities
 
@@ -231,6 +262,7 @@ Additional manual browser testing will verify the user interface and localStorag
 - Run relevant tests after implementation tasks.
 - Stop after each task and wait for approval.
 - Ask for clarification if a requirement is unclear.
+- Implement customer search exactly according to the approved requirements. Search must work by name or phone number and must not modify customer data, transactions, balances, or saved data.
 
 ## 9. Out of Scope
 
@@ -252,4 +284,5 @@ The project will be considered complete when:
 - Rejected actions leave existing data unchanged.
 - Data persists after refreshing the page.
 - The existing tests T1–T8 pass.
+- Customers can be searched by name or phone number without changing any data.
 - The application works without installing packages or running a build step.

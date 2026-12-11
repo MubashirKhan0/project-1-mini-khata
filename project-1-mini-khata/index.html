@@ -23,6 +23,8 @@
     .msg.error { background: #fbe0dc; color: #cc0000; }
     .form-row { display: flex; gap: 12px; }
     .form-row > div { flex: 1; }
+    .search-box { margin-bottom: 8px; }
+    .search-empty { color: #666; }
   </style>
 </head>
 <body>
@@ -94,6 +96,11 @@
   <!-- Customer List / Balance Display -->
   <section id="customer-list">
     <h2>Customers &amp; Balances</h2>
+    <div class="search-box">
+      <label for="customer-search">Search Customer</label>
+      <input type="text" id="customer-search" placeholder="Search by name or phone">
+    </div>
+    <p id="search-empty" class="search-empty" hidden>No customer found.</p>
     <div id="customers-container"></div>
   </section>
 

@@ -34,21 +34,36 @@ function showMessage(type, text) {
   box.appendChild(p);
 }
 
+// Read the current search query entered by the shopkeeper.
+function getSearchQuery() {
+  return document.getElementById("customer-search").value.trim();
+}
+
 // Display every customer with their current balance.
 function renderCustomers() {
   const container = document.getElementById("customers-container");
+  const emptyMessage = document.getElementById("search-empty");
+  const query = getSearchQuery();
+
   container.innerHTML = "";
 
-  const data = khata.getData();
+  // Ask the business logic for matches; an empty query returns everyone.
+  const matches = khata.searchCustomers(query);
 
-  if (data.customers.length === 0) {
-    const p = document.createElement("p");
-    p.textContent = "No customers yet.";
-    container.appendChild(p);
+  if (matches.length === 0) {
+    if (!query) {
+      emptyMessage.hidden = true;
+      const p = document.createElement("p");
+      p.textContent = "No customers yet.";
+      container.appendChild(p);
+    } else {
+      emptyMessage.hidden = false;
+    }
     return;
   }
+  emptyMessage.hidden = true;
 
-  data.customers.forEach(function (customer) {
+  matches.forEach(function (customer) {
     const row = document.createElement("div");
     row.className = "customer-row";
 
@@ -129,6 +144,9 @@ document.getElementById("btn-add-payment").addEventListener("click", function ()
     showMessage("error", result.error);
   }
 });
+
+// Filter the customer list as the shopkeeper types.
+document.getElementById("customer-search").addEventListener("input", renderCustomers);
 
 // Show the customer list when the page opens.
 renderCustomers();
